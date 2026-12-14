@@ -65,7 +65,7 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
-    // Doublures pour tests unitaires et tests instrumentés
+    // Doublures pour les tests unitaires et les tests instrumentés
     sourceSets {
         getByName("test").java.srcDir("src/sharedTest/java")
         getByName("androidTest").java.srcDir("src/sharedTest/java")
@@ -93,7 +93,7 @@ dependencies {
 
     // API
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    // Pour lire fichier JSON de secours
+    // Pour lire le fichier JSON de secours
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.code.gson:gson:2.10.1")
