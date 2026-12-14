@@ -1,0 +1,362 @@
+[
+  {
+    "id": 0,
+    "titreOriginal": "Chien 51",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "Chien 51 / Dog 51",
+    "pays": "France"
+  },
+  {
+    "id": 1,
+    "titreOriginal": "The Plague",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "The Plague",
+    "pays": "United States / Romania"
+  },
+  {
+    "id": 2,
+    "titreOriginal": "La Femme la plus riche du monde",
+    "annee": 2025,
+    "genre": "Comédie / Comedy",
+    "traduction": "La Femme la plus riche du monde / The Richest Woman in the World",
+    "pays": "France / Belgium"
+  },
+  {
+    "id": 3,
+    "titreOriginal": "Grand Prix of Europe",
+    "annee": 2025,
+    "genre": "Animation",
+    "traduction": "Super Grand Prix / Grand Prix of Europe",
+    "pays": "Germany"
+  },
+  {
+    "id": 4,
+    "titreOriginal": "The Choral",
+    "annee": 2024,
+    "genre": "Comédie / Comedy",
+    "traduction": "La Chorale / The Choral",
+    "pays": "United Kingdom"
+  },
+  {
+    "id": 5,
+    "titreOriginal": "The Mother and the Bear",
+    "annee": 2024,
+    "genre": "Comédie / Comedy",
+    "traduction": "La Mère et l'ours / The Mother and the Bear",
+    "pays": "Canada / Chile"
+  },
+  {
+    "id": 6,
+    "titreOriginal": "Spare My Bones, Coyote !",
+    "annee": 2025,
+    "genre": "Documentaire / Documentary",
+    "traduction": "Mais où va-t-on Coyote ? / Spare My Bones, Coyote !",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 7,
+    "titreOriginal": "La Petite dernière",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "La Petite dernière / The Little Sister",
+    "pays": "France / Germany"
+  },
+  {
+    "id": 8,
+    "titreOriginal": "Chasse gardée 2",
+    "annee": 2025,
+    "genre": "Comédie / Comedy",
+    "traduction": "Chasse gardée 2",
+    "pays": "France"
+  },
+  {
+    "id": 9,
+    "titreOriginal": "Capitaine",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "Capitaine / Captain",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 10,
+    "titreOriginal": "L'Étranger",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "L'Étranger / The Stranger",
+    "pays": "France"
+  },
+  {
+    "id": 11,
+    "titreOriginal": "28 Years Later: The Bone Temple",
+    "annee": 2026,
+    "genre": "Drame / Drama",
+    "traduction": "28 ans plus tard: Le Temple des morts / 28 Years Later: The Bone Temple",
+    "pays": "United Kingdom / United States"
+  },
+  {
+    "id": 12,
+    "titreOriginal": "Chronique d'une ville",
+    "annee": 2025,
+    "genre": "Documentaire / Documentary",
+    "traduction": "Chronique d'une ville / Chronicle of a City",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 13,
+    "titreOriginal": "All You Need Is Kill",
+    "annee": 2025,
+    "genre": "Animation",
+    "traduction": "All You Need Is Kill",
+    "pays": "Japan"
+  },
+  {
+    "id": 14,
+    "titreOriginal": "Charlie the Wonderdog",
+    "annee": 2025,
+    "genre": "Animation",
+    "traduction": "Charlie l'ultrachien / Charlie the Wonderdog",
+    "pays": "Canada"
+  },
+  {
+    "id": 15,
+    "titreOriginal": "Marche commune",
+    "annee": 2025,
+    "genre": "Documentaire / Documentary",
+    "traduction": "Marche commune",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 16,
+    "titreOriginal": "Gagne ton ciel",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "Gagne ton ciel / The Cost of Heaven",
+    "pays": "Canada / Quebec / France"
+  },
+  {
+    "id": 17,
+    "titreOriginal": "The Voice of Hind Rajab",
+    "annee": 2025,
+    "genre": "Documentaire / Documentary",
+    "traduction": "La Voix de Hind Rajab / The Voice of Hind Rajab",
+    "pays": "Tunisia / France"
+  },
+  {
+    "id": 18,
+    "titreOriginal": "Folichonneries",
+    "annee": 2025,
+    "genre": "Comédie / Comedy",
+    "traduction": "Folichonneries / Follies",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 19,
+    "titreOriginal": "Arco",
+    "annee": 2025,
+    "genre": "Animation",
+    "traduction": "Arco",
+    "pays": "France"
+  },
+  {
+    "id": 20,
+    "titreOriginal": "Send Help",
+    "annee": 2026,
+    "genre": "Drame / Drama",
+    "traduction": "Envoyez de l'aide / Send Help",
+    "pays": "United States"
+  },
+  {
+    "id": 21,
+    "titreOriginal": "Montréal ma belle",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "Montréal, ma belle / Montreal, My Beautiful",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 22,
+    "titreOriginal": "Ailleurs la nuit",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "Ailleurs la nuit / Elsewhere at Night",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 23,
+    "titreOriginal": "GOAT",
+    "annee": 2026,
+    "genre": "Animation",
+    "traduction": "GOAT: Rêver plus haut / GOAT",
+    "pays": "United States / Brazil / Japan / Singapore"
+  },
+  {
+    "id": 24,
+    "titreOriginal": "Nirvanna: The Band - The Show - The Movie",
+    "annee": 2025,
+    "genre": "Comédie / Comedy",
+    "traduction": "Nirvanna: Le Band - la série - le film / Nirvanna: The Band - The Show - The Movie",
+    "pays": "Canada"
+  },
+  {
+    "id": 25,
+    "titreOriginal": "Wuthering Heights",
+    "annee": 2026,
+    "genre": "Drame / Drama",
+    "traduction": "Les Hauts de hurle-vent / Wuthering Heights",
+    "pays": "United States / United Kingdom"
+  },
+  {
+    "id": 26,
+    "titreOriginal": "Space Cadet",
+    "annee": 2025,
+    "genre": "Animation",
+    "traduction": "Space Cadet: L'odyssée de Céleste / Space Cadet",
+    "pays": "Canada"
+  },
+  {
+    "id": 27,
+    "titreOriginal": "Lydia et le vaisseau des tempêtes",
+    "annee": 2025,
+    "genre": "Animation",
+    "traduction": "Lydia et le vaisseau des tempêtes / Lydia and the Mist Rider",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 28,
+    "titreOriginal": "In Cold Light",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "À froid / In Cold Light",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 29,
+    "titreOriginal": "Les Blues du bleuet",
+    "annee": 2025,
+    "genre": "Documentaire / Documentary",
+    "traduction": "Les Blues du bleuet / The Blueberry Blues",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 30,
+    "titreOriginal": "Scream 7",
+    "annee": 2026,
+    "genre": "Drame / Drama",
+    "traduction": "Frissons 7 / Scream 7",
+    "pays": "United States"
+  },
+  {
+    "id": 31,
+    "titreOriginal": "Hoppers",
+    "annee": 2026,
+    "genre": "Animation",
+    "traduction": "Sauteurs / Hoppers",
+    "pays": "United States"
+  },
+  {
+    "id": 32,
+    "titreOriginal": "Youngblood",
+    "annee": 2025,
+    "genre": "Drame / Drama",
+    "traduction": "Youngblood: Le hockey dans le sang / Youngblood",
+    "pays": "Canada"
+  },
+  {
+    "id": 33,
+    "titreOriginal": "Project Hail Mary",
+    "annee": 2026,
+    "genre": "Drame / Drama",
+    "traduction": "Projet Dernière Chance / Project Hail Mary",
+    "pays": "United States"
+  },
+  {
+    "id": 34,
+    "titreOriginal": "Au revoir Pluton",
+    "annee": 2025,
+    "genre": "Comédie / Comedy",
+    "traduction": "Au revoir Pluton",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 35,
+    "titreOriginal": "The Super Mario Galaxy Movie",
+    "annee": 2026,
+    "genre": "Animation",
+    "traduction": "Super Mario Galaxy, le film / The Super Mario Galaxy Movie",
+    "pays": "United States / Japan"
+  },
+  {
+    "id": 36,
+    "titreOriginal": "The Devil Wears Prada 2",
+    "annee": 2026,
+    "genre": "Comédie / Comedy",
+    "traduction": "Le Diable s'habille en Prada 2 / The Devil Wears Prada 2",
+    "pays": "United States"
+  },
+  {
+    "id": 37,
+    "titreOriginal": "Mortal Kombat II",
+    "annee": 2026,
+    "genre": "Drame / Drama",
+    "traduction": "Mortal Kombat II",
+    "pays": "United States"
+  },
+  {
+    "id": 38,
+    "titreOriginal": "Toy Story 5",
+    "annee": 2026,
+    "genre": "Animation",
+    "traduction": "Histoire de jouets 5 / Toy Story 5",
+    "pays": "United States / Japan"
+  },
+  {
+    "id": 39,
+    "titreOriginal": "Stray Kids: The dominATE Experience",
+    "annee": 2026,
+    "genre": "Culture",
+    "traduction": "Stray Kids: The dominATE Experience",
+    "pays": "South Korea"
+  },
+  {
+    "id": 40,
+    "titreOriginal": "The Odyssey",
+    "annee": 2026,
+    "genre": "Action / Aventure / Action",
+    "traduction": "L'Odyssée / The Odyssey",
+    "pays": "United States / United Kingdom"
+  },
+  {
+    "id": 41,
+    "titreOriginal": "Moana",
+    "annee": 2026,
+    "genre": "Action / Aventure / Action",
+    "traduction": "Moana",
+    "pays": "United States"
+  },
+  {
+    "id": 42,
+    "titreOriginal": "6 portraits néoréalistes",
+    "annee": 2026,
+    "genre": "Inclassable / Unclassifiable",
+    "traduction": "6 portraits néoréalistes",
+    "pays": "Canada / Quebec"
+  },
+  {
+    "id": 43,
+    "titreOriginal": "Dune: Part Three",
+    "annee": 2026,
+    "genre": "Drame / Drama",
+    "traduction": "Dune: Troisième partie / Dune: Part Three",
+    "pays": "United States"
+  },
+  {
+    "id": 44,
+    "titreOriginal": "Jumanji: Open World",
+    "annee": 2026,
+    "genre": "Action / Aventure / Action",
+    "traduction": "Jumanji : En Monde ouvert / Jumanji: Open World",
+    "pays": "United States"
+  }
+]
