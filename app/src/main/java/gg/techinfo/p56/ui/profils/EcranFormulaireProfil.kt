@@ -42,6 +42,7 @@ fun EcranFormulaireProfil(
     modifier: Modifier = Modifier,
 ) {
     val formulaire by viewModel.formulaire.collectAsStateWithLifecycle()
+
     FormulaireProfilContenu(
         formulaire = formulaire,
         onNom = viewModel::modifierNom,
@@ -49,7 +50,7 @@ fun EcranFormulaireProfil(
         onPhoto = viewModel::definirPhoto,
         onSauvegarder = { viewModel.sauvegarder(onTermine) },
         onAnnuler = onTermine,
-        modifier = modifier,
+        modifier = modifier
     )
 }
 
@@ -64,13 +65,16 @@ fun FormulaireProfilContenu(
     modifier: Modifier = Modifier,
 ) {
     val contexte = LocalContext.current
+
     val portee = rememberCoroutineScope()
 
-    // Appareil photo : TakePicturePreview ne demande aucune permission (comme l'exemple du professeur)
+    // Appareil photo
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
-        if (bitmap != null) portee.launch(Dispatchers.Default) { onPhoto(encodeJpegToBase64(bitmap)) }
+        if (bitmap != null) {
+            portee.launch(Dispatchers.Default) { onPhoto(encodeJpegToBase64(bitmap)) }
+        }
     }
-    // Galerie : sélecteur de photos du système, sans permission non plus
+    // Galerie
     val galerie = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
             portee.launch(Dispatchers.IO) {
@@ -85,7 +89,7 @@ fun FormulaireProfilContenu(
                 .widthIn(max = 560.dp)
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             PhotoProfil(formulaire.photo, taille = 140.dp)
             Spacer(Modifier.height(12.dp))
@@ -102,7 +106,7 @@ fun FormulaireProfilContenu(
                 onValueChange = onNom,
                 label = { Text("Nom") },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(Modifier.height(16.dp))
@@ -114,10 +118,10 @@ fun FormulaireProfilContenu(
                         .toggleable(
                             value = role in formulaire.roles,
                             role = androidx.compose.ui.semantics.Role.Checkbox,
-                            onValueChange = { onRole(role) },
+                            onValueChange = { onRole(role) }
                         )
                         .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(checked = role in formulaire.roles, onCheckedChange = null)
                     Text(role.libelle, Modifier.padding(start = 12.dp))
@@ -129,7 +133,7 @@ fun FormulaireProfilContenu(
                 Text(
                     "Un nom, une photo et au moins un rôle sont obligatoires.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
+                    color = MaterialTheme.colorScheme.error
                 )
             }
 

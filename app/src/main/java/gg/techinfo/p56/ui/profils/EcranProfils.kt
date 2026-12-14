@@ -69,31 +69,32 @@ fun ProfilsContenu(
     onSupprimer: (Profil) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // On mémorise seulement l'id (un Int se sauvegarde à la rotation, pas un Profil)
+    // On mémorise seulement l'ID
     var idASupprimer by rememberSaveable { mutableStateOf<Int?>(null) }
+
     val profilASupprimer = profils.firstOrNull { it.id == idASupprimer }
 
     Box(modifier.fillMaxSize()) {
         if (profils.isEmpty()) {
             Column(
                 Modifier.align(Alignment.Center).padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     "Aucun profil enregistré.",
                     style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(16.dp))
                 Button(onClick = onAjouter) { Text("Créer un profil") }
             }
         } else {
-            // Adaptive : 1 colonne sur téléphone, 2 ou 3 sur tablette / paysage
+            // 1 colonne sur téléphone, 2 ou 3 sur tablette (paysage)
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 340.dp),
                 contentPadding = PaddingValues(16.dp, 16.dp, 16.dp, 96.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(profils, key = { it.id }) { profil ->
                     CarteProfil(profil, onModifier = { onModifier(profil) }, onSupprimer = { idASupprimer = profil.id })
@@ -120,7 +121,7 @@ fun ProfilsContenu(
                     idASupprimer = null
                 }) { Text("Supprimer") }
             },
-            dismissButton = { TextButton(onClick = { idASupprimer = null }) { Text("Annuler") } },
+            dismissButton = { TextButton(onClick = { idASupprimer = null }) { Text("Annuler") } }
         )
     }
 }
@@ -129,7 +130,7 @@ fun ProfilsContenu(
 private fun CarteProfil(profil: Profil, onModifier: () -> Unit, onSupprimer: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             PhotoProfil(profil.photo, taille = 64.dp)
@@ -147,27 +148,28 @@ private fun CarteProfil(profil: Profil, onModifier: () -> Unit, onSupprimer: () 
     }
 }
 
-/** Photo ronde décodée depuis le Base64 ; une icône de personne si la photo est absente ou illisible. */
+// Photo ronde décodée depuis le Base64
 @Composable
 fun PhotoProfil(photo: String, taille: Dp, modifier: Modifier = Modifier) {
     val bitmap = remember(photo) { decodeBase64ToBitmap(photo) }
+
     if (bitmap != null) {
         Image(
             bitmap = bitmap.asImageBitmap(),
             contentDescription = "Photo du profil",
             contentScale = ContentScale.Crop,
-            modifier = modifier.size(taille).clip(CircleShape),
+            modifier = modifier.size(taille).clip(CircleShape)
         )
     } else {
         Box(
             modifier.size(taille).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.Center
         ) {
             Icon(
                 Icons.Filled.Person,
                 contentDescription = "Aucune photo",
                 modifier = Modifier.size(taille / 2),
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
     }

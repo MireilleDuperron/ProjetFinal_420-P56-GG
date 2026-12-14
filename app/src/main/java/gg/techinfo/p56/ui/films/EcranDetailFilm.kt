@@ -16,11 +16,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import gg.techinfo.p56.data.Film
 
-/** Écran de détail utilisé sur téléphone (route films/{filmId}). */
+// Écran de détail téléphone
 @Composable
 fun EcranDetailFilm(viewModel: FilmsViewModel, filmId: Int, modifier: Modifier = Modifier) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
+
     val film = etat.tousLesFilms.firstOrNull { it.id == filmId }
+
     when {
         film != null -> DetailFilmContenu(film, modifier)
         etat.statut == Statut.CHARGEMENT -> Text("Chargement…", modifier.padding(16.dp))
@@ -28,7 +30,7 @@ fun EcranDetailFilm(viewModel: FilmsViewModel, filmId: Int, modifier: Modifier =
     }
 }
 
-/** Contenu réutilisé : écran de détail (téléphone) ET volet de droite (tablette / paysage). */
+// Écran de détail téléphone et volet de droite (tablette / paysage)
 @Composable
 fun DetailFilmContenu(film: Film, modifier: Modifier = Modifier) {
     Column(
@@ -36,19 +38,18 @@ fun DetailFilmContenu(film: Film, modifier: Modifier = Modifier) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text(film.titreFrancais, style = MaterialTheme.typography.headlineMedium)
         if (film.estQuebecois) {
             Text(
                 "Film québécois",
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.secondary,
+                color = MaterialTheme.colorScheme.secondary
             )
         }
         InfoLigne("Titre original", film.titreOriginal)
-        film.titreAnglais?.takeIf { it != film.titreOriginal && it != film.titreFrancais }
-            ?.let { InfoLigne("Titre anglais", it) }
+        film.titreAnglais?.takeIf { it != film.titreOriginal && it != film.titreFrancais } ?.let { InfoLigne("Titre anglais", it) }
         InfoLigne("Année", film.annee?.toString() ?: "Inconnue")
         InfoLigne("Genre", film.genre)
         InfoLigne("Pays", film.listePays.joinToString(", ").ifBlank { "Inconnu" })

@@ -41,15 +41,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import gg.techinfo.p56.data.Film
 import gg.techinfo.p56.ui.TypeEcran
 
-/** Version « avec ViewModel » : branche l'état du ViewModel sur le contenu sans état. */
+// Version avec ViewModel (branche l'état du ViewModel sur le contenu sans état)
 @Composable
 fun EcranFilms(
     viewModel: FilmsViewModel,
     typeEcran: TypeEcran,
     onFilmClick: (Film) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     val etat by viewModel.etat.collectAsStateWithLifecycle()
+
     ListeFilmsContenu(
         etat = etat,
         typeEcran = typeEcran,
@@ -58,11 +59,11 @@ fun EcranFilms(
         onQuebecois = viewModel::basculerQuebecois,
         onFilmClick = onFilmClick,
         onReessayer = viewModel::charger,
-        modifier = modifier,
+        modifier = modifier
     )
 }
 
-/** Contenu SANS état (reçoit tout en paramètres) : facile à tester et à prévisualiser. */
+// Contenu SANS état (reçoit tout en paramètres / facile à tester et à prévisualiser)
 @Composable
 fun ListeFilmsContenu(
     etat: FilmsUiState,
@@ -72,7 +73,7 @@ fun ListeFilmsContenu(
     onQuebecois: () -> Unit,
     onFilmClick: (Film) -> Unit,
     onReessayer: () -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     when (etat.statut) {
         Statut.CHARGEMENT -> Chargement(modifier)
@@ -82,16 +83,17 @@ fun ListeFilmsContenu(
                 Row(modifier.fillMaxSize()) {
                     ColonneListe(
                         etat, onRecherche, onGenre, onQuebecois, onFilmClick,
-                        Modifier.weight(0.45f).fillMaxHeight(),
+                        Modifier.weight(0.45f).fillMaxHeight()
                     )
                     Box(
                         Modifier
                             .fillMaxHeight()
                             .width(1.dp)
-                            .background(MaterialTheme.colorScheme.outlineVariant),
+                            .background(MaterialTheme.colorScheme.outlineVariant)
                     )
                     Box(Modifier.weight(0.55f).fillMaxHeight()) {
                         val film = etat.filmSelectionne
+
                         if (film != null) {
                             DetailFilmContenu(film)
                         } else {
@@ -99,7 +101,7 @@ fun ListeFilmsContenu(
                                 "Sélectionnez un film pour voir ses détails.",
                                 modifier = Modifier.align(Alignment.Center).padding(24.dp),
                                 textAlign = TextAlign.Center,
-                                style = MaterialTheme.typography.titleMedium,
+                                style = MaterialTheme.typography.titleMedium
                             )
                         }
                     }
@@ -110,12 +112,13 @@ fun ListeFilmsContenu(
     }
 }
 
+// Écran de chargement
 @Composable
 private fun Chargement(modifier: Modifier = Modifier) {
     Column(
         modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         CircularProgressIndicator()
         Spacer(Modifier.height(16.dp))
@@ -128,12 +131,12 @@ private fun ErreurChargement(onReessayer: () -> Unit, modifier: Modifier = Modif
     Column(
         modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             "Impossible de charger les films.",
             style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(16.dp))
         Button(onClick = onReessayer) { Text("Réessayer") }
@@ -147,25 +150,27 @@ private fun ColonneListe(
     onGenre: (String?) -> Unit,
     onQuebecois: () -> Unit,
     onFilmClick: (Film) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Column(modifier) {
-        if (etat.depuisSecours) BandeauSecours()
+        if (etat.depuisSecours) {
+            BandeauSecours()
+        }
         BarreFiltres(etat, onRecherche, onGenre, onQuebecois)
         Text(
             "${etat.filmsAffiches.size} film(s)",
             style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
         )
         if (etat.filmsAffiches.isEmpty()) {
             Text(
                 "Aucun film ne correspond à votre recherche.",
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(16.dp)
             )
         } else {
             LazyColumn(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(etat.filmsAffiches, key = { it.id }) { film ->
                     CarteFilm(film, selectionne = film.id == etat.filmSelectionneId, onClick = { onFilmClick(film) })
@@ -182,7 +187,7 @@ private fun BandeauSecours() {
             "Mode hors ligne : extrait de secours (le site Données Québec est inaccessible).",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
         )
     }
 }
@@ -209,31 +214,31 @@ private fun BarreFiltres(
                 }
             },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
         )
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             item {
                 FilterChip(
                     selected = etat.filtres.seulementQuebecois,
                     onClick = onQuebecois,
-                    label = { Text("Québécois") },
+                    label = { Text("Québécois") }
                 )
             }
             item {
                 FilterChip(
                     selected = etat.filtres.genre == null,
                     onClick = { onGenre(null) },
-                    label = { Text("Tous les genres") },
+                    label = { Text("Tous les genres") }
                 )
             }
             items(etat.genres) { genre ->
                 FilterChip(
                     selected = etat.filtres.genre == genre,
                     onClick = { onGenre(genre) },
-                    label = { Text(genre) },
+                    label = { Text(genre) }
                 )
             }
         }
@@ -251,8 +256,8 @@ private fun CarteFilm(film: Film, selectionne: Boolean, onClick: () -> Unit) {
                 MaterialTheme.colorScheme.primaryContainer
             } else {
                 MaterialTheme.colorScheme.surfaceVariant
-            },
-        ),
+            }
+        )
     ) {
         Column(Modifier.padding(16.dp)) {
             Text(film.titreFrancais, style = MaterialTheme.typography.titleMedium)
@@ -260,19 +265,19 @@ private fun CarteFilm(film: Film, selectionne: Boolean, onClick: () -> Unit) {
                 Text(
                     film.titreOriginal,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Spacer(Modifier.height(4.dp))
             Text(
                 listOfNotNull(film.annee?.toString(), film.genre).joinToString(" • "),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium
             )
             if (film.estQuebecois) {
                 Text(
                     "Film québécois",
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }

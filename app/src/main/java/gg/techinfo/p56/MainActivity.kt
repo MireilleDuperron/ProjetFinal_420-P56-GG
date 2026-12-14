@@ -45,8 +45,11 @@ class MainActivity : ComponentActivity() {
             ProjetFinalTheme {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     val navController = rememberNavController()
+
                     val filmsViewModel: FilmsViewModel = viewModel(factory = FilmsViewModel.Factory)
+
                     val profilsViewModel: ProfilsViewModel = viewModel(factory = ProfilsViewModel.Factory)
+
                     FilmsApp(navController, filmsViewModel, profilsViewModel)
                 }
             }

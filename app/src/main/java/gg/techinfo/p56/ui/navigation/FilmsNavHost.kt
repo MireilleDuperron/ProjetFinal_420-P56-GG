@@ -41,7 +41,7 @@ fun FilmsNavHost(
                 typeEcran = typeEcranCourant.value,
                 onFilmClick = { film ->
                     if (typeEcranCourant.value == TypeEcran.LARGE) {
-                        // Deux volets : on ne change pas d'écran, on met le détail à droite
+                        // On met le détail à droite
                         filmsViewModel.selectionnerFilm(film.id)
                     } else {
                         navController.navigate(Routes.detailFilm(film.id))
@@ -55,9 +55,10 @@ fun FilmsNavHost(
             arguments = listOf(navArgument(Routes.ARG_FILM_ID) { type = NavType.IntType }),
         ) { entree ->
             val filmId = entree.arguments?.getInt(Routes.ARG_FILM_ID) ?: -1
+
             if (typeEcranCourant.value == TypeEcran.LARGE) {
-                // Rotation vers un grand écran pendant qu'on regardait le détail :
-                // on revient à la liste, qui affiche déjà ce film dans son volet de droite.
+                // Rotation vers un grand écran pendant qu'on regarde détail
+                // Revient à la liste, qui affiche le film dans son volet de droite
                 LaunchedEffect(filmId) {
                     filmsViewModel.selectionnerFilm(filmId)
                     navController.popBackStack()
@@ -79,7 +80,6 @@ fun FilmsNavHost(
             route = Routes.FORM_PROFIL,
             arguments = listOf(navArgument(Routes.ARG_PROFIL_ID) { type = NavType.IntType }),
         ) {
-            // ViewModel lié à CETTE entrée de navigation (créé avec l'argument profilId)
             val formViewModel: ProfilFormViewModel = viewModel(factory = formViewModelFactory)
             EcranFormulaireProfil(
                 viewModel = formViewModel,

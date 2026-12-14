@@ -33,12 +33,8 @@ import gg.techinfo.p56.ui.navigation.Routes
 import gg.techinfo.p56.ui.profils.ProfilFormViewModel
 import gg.techinfo.p56.ui.profils.ProfilsViewModel
 
-/**
- * Racine de l'interface : barre du haut + navigation + graphe.
- *  - COMPACT : NavigationBar (en bas)
- *  - LARGE   : NavigationRail (à gauche)
- * Le NavController et les ViewModels sont reçus en paramètres (facile à remplacer dans les tests).
- */
+// Barre du haut et navigation
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilmsApp(
@@ -46,11 +42,14 @@ fun FilmsApp(
     filmsViewModel: FilmsViewModel,
     profilsViewModel: ProfilsViewModel,
     typeEcran: TypeEcran = typeEcranActuel(),
-    formViewModelFactory: ViewModelProvider.Factory = ProfilFormViewModel.Factory,
+    formViewModelFactory: ViewModelProvider.Factory = ProfilFormViewModel.Factory
 ) {
     val entree by navController.currentBackStackEntryAsState()
+
     val route = entree?.destination?.route
+
     val profilId = entree?.arguments?.getInt(Routes.ARG_PROFIL_ID)
+
     val estRacine = OngletRacine.values().any { it.route == route }
 
     Scaffold(
@@ -67,7 +66,7 @@ fun FilmsApp(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 ),
             )
         },
@@ -80,12 +79,13 @@ fun FilmsApp(
                             onClick = { allerA(navController, onglet.route) },
                             icon = { Icon(onglet.icone, contentDescription = null) },
                             label = { Text(onglet.titre) },
-                            modifier = Modifier.testTag("onglet_${onglet.route}"),
+                            modifier = Modifier.testTag("onglet_${onglet.route}")
                         )
                     }
                 }
             }
         },
+        // Organise l'affichage de l'application selon la taille de l'écran
     ) { marges ->
         Row(Modifier.padding(marges).fillMaxSize()) {
             if (typeEcran == TypeEcran.LARGE && estRacine) {
@@ -96,7 +96,7 @@ fun FilmsApp(
                             onClick = { allerA(navController, onglet.route) },
                             icon = { Icon(onglet.icone, contentDescription = null) },
                             label = { Text(onglet.titre) },
-                            modifier = Modifier.testTag("onglet_${onglet.route}"),
+                            modifier = Modifier.testTag("onglet_${onglet.route}")
                         )
                     }
                 }
@@ -107,7 +107,7 @@ fun FilmsApp(
                 profilsViewModel = profilsViewModel,
                 typeEcran = typeEcran,
                 formViewModelFactory = formViewModelFactory,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier.weight(1f).fillMaxHeight()
             )
         }
     }
@@ -118,11 +118,15 @@ private fun titreEcran(route: String?, profilId: Int?): String = when (route) {
     Routes.DETAIL_FILM -> "Détail du film"
     Routes.PROFILS -> "Profils"
     Routes.FORM_PROFIL ->
-        if (profilId == ProfilFormViewModel.NOUVEAU) "Nouveau profil" else "Modifier le profil"
+    if (profilId == ProfilFormViewModel.NOUVEAU) {
+        "Nouveau profil"
+    } else{
+        "Modifier le profil"
+    }
     else -> "ProjetFinal"
 }
 
-/** Navigation entre onglets : une seule copie de chaque onglet, état conservé quand on y revient. */
+// Navigation entre onglets
 private fun allerA(navController: NavHostController, route: String) {
     navController.navigate(route) {
         popUpTo(Routes.FILMS) { saveState = true }
