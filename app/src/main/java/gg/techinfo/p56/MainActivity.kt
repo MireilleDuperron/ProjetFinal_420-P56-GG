@@ -26,36 +26,30 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.rememberNavController
+import gg.techinfo.p56.ui.FilmsApp
+import gg.techinfo.p56.ui.films.FilmsViewModel
+import gg.techinfo.p56.ui.profils.ProfilsViewModel
 import gg.techinfo.p56.ui.theme.ProjetFinalTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
             ProjetFinalTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                ) {
-                    VideLayout()
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    val navController = rememberNavController()
+                    val filmsViewModel: FilmsViewModel = viewModel(factory = FilmsViewModel.Factory)
+                    val profilsViewModel: ProfilsViewModel = viewModel(factory = ProfilsViewModel.Factory)
+                    FilmsApp(navController, filmsViewModel, profilsViewModel)
                 }
             }
         }
-    }
-}
-@Composable
-fun VideLayout() {
-
-}
-
-@Preview(showBackground = true)
-@Composable
-fun FinalLayoutPreview() {
-    ProjetFinalTheme()  {
-        VideLayout()
     }
 }
