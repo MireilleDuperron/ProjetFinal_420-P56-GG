@@ -49,7 +49,7 @@ fun chargerBitmap(context: Context, uri: Uri, maxCote: Int = 800): Bitmap? =
         while (maxOf(bornes.outWidth, bornes.outHeight) / echantillon > maxCote * 2) {
             echantillon *= 2
         }
-        
+
         val options = BitmapFactory.Options().apply { inSampleSize = echantillon }
         context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
     } catch (e: Exception) {
